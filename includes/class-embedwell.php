@@ -97,6 +97,10 @@ final class Embedwell {
 					'type'    => 'string',
 					'default' => '',
 				),
+				'page'    => array(
+					'type'    => 'number',
+					'default' => 0,
+				),
 			);
 
 			foreach ( array( 'paperpane/embed', 'docuforge/embed', 'pdf-embed-forge/embed' ) as $legacy_block ) {
@@ -136,6 +140,7 @@ final class Embedwell {
 				'height'  => isset( $attributes['height'] ) ? $attributes['height'] : 600,
 				'toolbar' => ( ! isset( $attributes['toolbar'] ) || $attributes['toolbar'] ) ? '1' : '0',
 				'title'   => isset( $attributes['title'] ) ? $attributes['title'] : '',
+				'page'    => isset( $attributes['page'] ) ? $attributes['page'] : 0,
 			),
 			$extra
 		);
@@ -155,6 +160,7 @@ final class Embedwell {
 				'height'  => 600,
 				'toolbar' => '1',
 				'title'   => '',
+				'page'    => 0,
 			),
 			$atts,
 			'ew-pdf-embed'
@@ -181,11 +187,20 @@ final class Embedwell {
 
 		$toolbar = $this->is_on( $a['toolbar'] );
 
+		// Optional start page. Anything other than a positive integer means no page.
+		$page = filter_var( $a['page'], FILTER_VALIDATE_INT, array( 'options' => array( 'min_range' => 1 ) ) );
+		$open = $url;
+
 		// Open parameters for the built-in viewer: hide the thumbnail/pages sidebar and
 		// fit the page to the viewer width. Chromium honours these; other browsers ignore them.
 		$params = array( 'navpanes=0', 'view=FitH' );
 		if ( ! $toolbar ) {
 			$params[] = 'toolbar=0';
+		}
+		if ( $page ) {
+			// Page goes first so the viewer applies it before the view settings.
+			array_unshift( $params, 'page=' . $page );
+			$open = $url . '#page=' . $page;
 		}
 		$src = $url . '#' . implode( '&', $params );
 
@@ -221,7 +236,7 @@ final class Embedwell {
 			<div class="embedwell__frame-wrap" style="height:<?php echo esc_attr( $height ); ?>">
 				<iframe class="embedwell__frame" src="<?php echo esc_url( $src ); ?>" title="<?php echo esc_attr( $title ); ?>" loading="lazy"></iframe>
 			</div>
-			<a class="embedwell__open" href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener">
+			<a class="embedwell__open" href="<?php echo esc_url( $open ); ?>" target="_blank" rel="noopener">
 				<span class="embedwell__preview">
 					<?php
 					if ( $thumb ) {

@@ -20,6 +20,7 @@
 		"url": { "type": "string", "default": "" },
 		"height": { "type": "number", "default": 600 },
 		"toolbar": { "type": "boolean", "default": true },
-		"title": { "type": "string", "default": "" }
+		"title": { "type": "string", "default": "" },
+		"page": { "type": "number", "default": 0 }
 	}
 }

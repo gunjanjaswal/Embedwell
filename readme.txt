@@ -5,7 +5,7 @@ Tags: pdf, embed, pdf viewer, document, shortcode
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,7 @@ It uses the browser's own PDF viewer, so there is no heavy library to load and n
 * An "Embedwell" block for the editor, with a live preview while you set it up.
 * An `[ew-pdf-embed]` shortcode for the classic editor, widgets, or anywhere shortcodes run.
 * Control over the viewer height and the built-in toolbar.
+* An optional start page, so the viewer can open at, say, page 5 instead of the cover.
 * Fits the page to the viewer width and hides the thumbnail sidebar for a clean, full-width read.
 * Responsive by default, so it fits phones as well as wide desktop layouts.
 * Translation ready, properly escaped output, and no settings page to wade through.
@@ -48,7 +49,7 @@ There is no settings page. Once it is active you can add PDFs straight away.
 1. Edit a post or page.
 2. Click the **+** (block inserter) and search for **Embedwell**.
 3. Add the block, then click **Upload** or **Media Library** and pick your PDF.
-4. In the block sidebar, set the **viewer height**, show or hide the **toolbar**, and type an **accessible title** if you like.
+4. In the block sidebar, set the **viewer height**, show or hide the **toolbar**, pick a **start page**, and type an **accessible title** if you like.
 5. Use the toolbar's **Replace PDF** button any time you want to swap the file.
 6. Publish. The PDF shows up inline, fitted to the width of your content.
 
@@ -66,6 +67,10 @@ Embed any PDF by its URL, taller and with the toolbar hidden:
 
 `[ew-pdf-embed url="https://example.com/files/report.pdf" height="800" toolbar="0"]`
 
+Open the PDF at page 5:
+
+`[ew-pdf-embed id="123" page="5"]`
+
 Call it from a template with `do_shortcode()`:
 
 `<?php echo do_shortcode( '[ew-pdf-embed id="123"]' ); ?>`
@@ -81,6 +86,7 @@ Open **Media → Library**, click the PDF, and read the `item=` number in the UR
 * `height` — Viewer height in pixels. Default `600`.
 * `toolbar` — `1` to show the viewer toolbar, `0` to hide it. Default `1`.
 * `title` — Accessible title for the viewer (read by screen readers).
+* `page` — Page number the viewer opens on. Leave it out to start at the beginning.
 
 The `[embedwell]`, `[pp-pdf-embed]`, `[paperpane]`, `[docuforge]`, `[pdf-embed-forge]` and `[pdf-forge]` shortcodes also work as aliases, so anything you built before keeps running.
 
@@ -102,6 +108,10 @@ Yes, pass its full URL to the `url` attribute. Note that some hosts block being 
 
 No. The browser loads the file straight from your site. Nothing is uploaded to or proxied through any external service.
 
+= Can the PDF open on a specific page? =
+
+Yes. Set `page="5"` on the shortcode or fill in **Start page** in the block sidebar. The "View full screen" link on phones opens at that page too. Chromium-based browsers and Firefox follow it; a viewer that doesn't support it just starts at page 1.
+
 = Is there a settings page? =
 
 No. Everything is configured per embed, on the block or the shortcode.
@@ -111,6 +121,9 @@ No. Everything is configured per embed, on the block or the shortcode.
 1. A PDF embedded inline in a post, shown in the browser's built-in viewer.
 
 == Changelog ==
+
+= 1.4.0 =
+* New: choose the page a PDF opens on. Use `page="5"` on the shortcode (and its aliases) or the Start page field in the block sidebar. The mobile "View full screen" link opens at the same page. Embeds without a page work exactly as before.
 
 = 1.3.0 =
 * Renamed the plugin to Embedwell, with the `[ew-pdf-embed]` shortcode and the Embedwell PDF Embed block. The `[embedwell]`, `[pp-pdf-embed]`, `[paperpane]`, `[docuforge]`, `[pdf-embed-forge]` and `[pdf-forge]` shortcodes and the older blocks also work, so existing embeds are unaffected.
@@ -145,6 +158,9 @@ No. Everything is configured per embed, on the block or the shortcode.
 * Initial release: block and shortcode with height and toolbar controls.
 
 == Upgrade Notice ==
+
+= 1.4.0 =
+Adds an optional start page for embeds. Existing embeds are unchanged.
 
 = 1.3.0 =
 Renamed to Embedwell. Your existing embeds keep working.

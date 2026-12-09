@@ -25,6 +25,12 @@
 	var ToolbarGroup = cmp.ToolbarGroup;
 	var ToolbarButton = cmp.ToolbarButton;
 
+	// Turn the page field's input into a positive integer, or 0 for no page.
+	function toPage( v ) {
+		var s = String( v ).trim();
+		return /^[0-9]+$/.test( s ) && parseInt( s, 10 ) > 0 ? parseInt( s, 10 ) : 0;
+	}
+
 	blocks.registerBlockType( 'embedwell/embed', {
 		edit: function ( props ) {
 			var a = props.attributes;
@@ -60,6 +66,17 @@
 						checked: a.toolbar,
 						onChange: function ( v ) {
 							setA( { toolbar: v } );
+						}
+					} ),
+					el( TextControl, {
+						type: 'number',
+						min: 1,
+						step: 1,
+						label: __( 'Start page', 'embedwell' ),
+						help: __( 'Page the viewer opens on. Leave empty to start at the beginning.', 'embedwell' ),
+						value: a.page > 0 ? String( a.page ) : '',
+						onChange: function ( v ) {
+							setA( { page: toPage( v ) } );
 						}
 					} ),
 					el( TextControl, {

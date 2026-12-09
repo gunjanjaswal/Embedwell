@@ -6,7 +6,7 @@
 
 A lightweight PDF embed plugin with a Gutenberg block **and** a shortcode. It uses the browser's own PDF viewer, so there's no bulky library to load and nothing ever leaves your server.
 
-[![Version](https://img.shields.io/badge/version-1.3.0-2563eb.svg?style=for-the-badge)](https://github.com/gunjanjaswal/Embedwell/releases)
+[![Version](https://img.shields.io/badge/version-1.4.0-2563eb.svg?style=for-the-badge)](https://github.com/gunjanjaswal/Embedwell/releases)
 [![WordPress](https://img.shields.io/badge/WordPress-6.0%E2%80%937.2-21759b.svg?style=for-the-badge&logo=wordpress&logoColor=white)](https://wordpress.org/)
 [![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
 [![License](https://img.shields.io/badge/license-GPL--2.0%2B-3fb950.svg?style=for-the-badge)](LICENSE)
@@ -29,6 +29,7 @@ No account, no API key, no external request. The file stays on your own site.
 | 🔤 **Shortcode** | `[ew-pdf-embed]` for the classic editor, widgets, or template files. |
 | 📐 **Adjustable height** | Set the viewer to any pixel height you like. |
 | 🛠️ **Toolbar toggle** | Show or hide the viewer's built-in toolbar. |
+| 🔖 **Start page** | Open the PDF at a chosen page instead of the cover. |
 | 🖥️ **Full-width read** | Fits the page to the viewer width and hides the thumbnail sidebar. |
 | 📱 **Responsive** | Fits phones and wide desktop layouts out of the box. |
 | 🌍 **Translation ready** | All strings are wrapped, with a translation template included. |
@@ -57,7 +58,7 @@ There is no settings page, so you can start embedding right away.
 1. Edit a post or page.
 2. Click the **+** block inserter and search for **Embedwell**.
 3. Add the block, then click **Upload** or **Media Library** and pick your PDF.
-4. In the block sidebar, set the **viewer height**, show or hide the **toolbar**, and add an **accessible title** if you want one.
+4. In the block sidebar, set the **viewer height**, show or hide the **toolbar**, pick a **start page**, and add an **accessible title** if you want one.
 5. Use **Replace PDF** in the block toolbar any time you need to swap the file.
 6. Publish. The PDF appears inline, fitted to your content width.
 
@@ -79,6 +80,12 @@ Embed any PDF by URL, taller and with the toolbar hidden:
 [ew-pdf-embed url="https://example.com/files/report.pdf" height="800" toolbar="0"]
 ```
 
+Open the PDF at page 5:
+
+```text
+[ew-pdf-embed id="123" page="5"]
+```
+
 Call it from a template:
 
 ```php
@@ -91,11 +98,12 @@ Call it from a template:
 
 | Attribute  | Description                                                   | Default |
 |------------|---------------------------------------------------------------|---------|
-| `id`       | Media Library attachment ID of the PDF.                       | —       |
-| `url`      | Direct URL to a PDF (used when no `id` is given).             | —       |
+| `id`       | Media Library attachment ID of the PDF.                       | none    |
+| `url`      | Direct URL to a PDF (used when no `id` is given).             | none    |
 | `height`   | Viewer height in pixels.                                      | `600`   |
 | `toolbar`  | `1` shows the viewer toolbar, `0` hides it.                   | `1`     |
-| `title`    | Accessible title for the viewer, read out by screen readers. | —       |
+| `title`    | Accessible title for the viewer, read out by screen readers. | none    |
+| `page`     | Page the viewer opens on. Leave it out to start at page 1.    | none    |
 
 ### Finding a PDF's attachment ID
 
@@ -114,6 +122,9 @@ Yes, pass its full URL to the `url` attribute. Bear in mind some hosts block bei
 
 **Where do my PDFs go?**
 Nowhere new. The browser loads the file straight from your site. Nothing is uploaded to or routed through any outside service.
+
+**Can the PDF open on a specific page?**
+Yes. Set `page="5"` on the shortcode or fill in **Start page** in the block sidebar. The "View full screen" link on phones opens at that page too. Chromium-based browsers and Firefox follow it; a viewer that doesn't support it just starts at page 1.
 
 ## 🧩 WordPress.org ready
 
@@ -138,6 +149,43 @@ embedwell/
     └── js/block.js                   # Block editor (no build required)
 ```
 
+## 📝 Changelog
+
+### 1.4.0
+- New: choose the page a PDF opens on. Use `page="5"` on the shortcode (and its aliases) or the Start page field in the block sidebar. The mobile "View full screen" link opens at the same page. Embeds without a page work exactly as before.
+
+### 1.3.0
+- Renamed the plugin to Embedwell, with the `[ew-pdf-embed]` shortcode and the Embedwell PDF Embed block. The `[embedwell]`, `[pp-pdf-embed]`, `[paperpane]`, `[docuforge]`, `[pdf-embed-forge]` and `[pdf-forge]` shortcodes and the older blocks also work, so existing embeds are unaffected.
+
+### 1.2.0
+- Renamed the plugin to Paperpane, with the `[pp-pdf-embed]` shortcode and the Paperpane PDF Embed block. The former `[docuforge]`, `[pdf-embed-forge]` and `[pdf-forge]` shortcodes and the older blocks keep working.
+
+### 1.1.0
+- Renamed the plugin to DocuForge, with the `[docuforge]` shortcode and a DocuForge PDF block. The former `[pdf-embed-forge]` and `[pdf-forge]` shortcodes and the old block keep working.
+
+### 1.0.5
+- Keep the mobile "View full screen" button on a single line.
+
+### 1.0.4
+- Mobile card now shows the PDF's first page (from the preview WordPress generates on upload) with a "View in Full Screen" button, falling back to a document icon when no preview exists.
+
+### 1.0.3
+- Mobile: phones now show a tap-to-open card that opens the PDF full screen, instead of a cramped inline frame. Desktop keeps the inline viewer.
+
+### 1.0.2
+- Renamed the plugin to PDF Embed Forge, with the `[pdf-embed-forge]` shortcode (the old `[pdf-forge]` shortcode still works).
+- Wide and Full width block alignment now break the viewer out of the content column.
+- Expanded the how-to documentation.
+- Added a `languages` folder with a translation template.
+
+### 1.0.1
+- The viewer now fits the page to its width and hides the thumbnail sidebar for a clean, full-width read.
+- Added Ko-fi and contact links to the plugin row on the Plugins screen.
+- Removed the separate download link; the viewer's own toolbar already offers downloads.
+
+### 1.0.0
+- Initial release: block and shortcode with height and toolbar controls.
+
 ## 💛 Support
 
 If Embedwell saves you some time, a coffee is always appreciated.
@@ -151,6 +199,8 @@ If Embedwell saves you some time, a coffee is always appreciated.
 - 🌐 [gunjanjaswal.me](https://www.gunjanjaswal.me)
 - ✉️ [hello@gunjanjaswal.me](mailto:hello@gunjanjaswal.me)
 - 💻 [github.com/gunjanjaswal](https://github.com/gunjanjaswal)
+- ☕ [ko-fi.com/gunjanjaswal](https://ko-fi.com/gunjanjaswal)
+- 🔌 [wordpress.org/plugins/embedwell](https://wordpress.org/plugins/embedwell/)
 
 ## 📜 License
 
