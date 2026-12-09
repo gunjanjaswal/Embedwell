@@ -3,7 +3,7 @@ Contributors: gunjanjaswal
 Donate link: https://ko-fi.com/gunjanjaswal
 Tags: pdf, embed, pdf viewer, document, shortcode
 Requires at least: 6.0
-Tested up to: 7.1.5
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.3.0
 License: GPLv2 or later
