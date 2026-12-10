@@ -5,7 +5,7 @@ Tags: pdf, embed, pdf viewer, document, shortcode
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -122,6 +122,10 @@ No. Everything is configured per embed, on the block or the shortcode.
 
 == Changelog ==
 
+= 1.4.1 =
+* Security: the block editor preview now only loads http and https PDF links.
+* Fix: the default viewer title is only taken from media library files, not from other posts.
+
 = 1.4.0 =
 * New: choose the page a PDF opens on. Use `page="5"` on the shortcode (and its aliases) or the Start page field in the block sidebar. The mobile "View full screen" link opens at the same page. Embeds without a page work exactly as before.
 
@@ -158,6 +162,9 @@ No. Everything is configured per embed, on the block or the shortcode.
 * Initial release: block and shortcode with height and toolbar controls.
 
 == Upgrade Notice ==
+
+= 1.4.1 =
+Security fix release. Please update.
 
 = 1.4.0 =
 Adds an optional start page for embeds. Existing embeds are unchanged.

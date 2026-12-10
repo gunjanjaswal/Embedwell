@@ -108,6 +108,10 @@
 				);
 			}
 
+			// Only preview http(s) URLs. Anything else (javascript:, data: ...) would
+			// run inside the editor if loaded into the iframe.
+			var previewSrc = /^https?:\/\//i.test( String( a.url ) ) ? a.url : undefined;
+
 			var controls = el(
 				BlockControls,
 				{},
@@ -140,7 +144,7 @@
 				controls,
 				el( 'iframe', {
 					className: 'embedwell__frame',
-					src: a.url,
+					src: previewSrc,
 					title: a.title || __( 'Embedded PDF', 'embedwell' ),
 					style: {
 						width: '100%',

@@ -205,7 +205,7 @@ final class Embedwell {
 		$src = $url . '#' . implode( '&', $params );
 
 		$title = $a['title'];
-		if ( ! $title && $a['id'] ) {
+		if ( ! $title && $a['id'] && 'attachment' === get_post_type( (int) $a['id'] ) ) {
 			$title = get_the_title( (int) $a['id'] );
 		}
 		if ( ! $title ) {

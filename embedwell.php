@@ -3,7 +3,7 @@
  * Plugin Name:       Embedwell PDF Embed Viewer
  * Plugin URI:        https://github.com/gunjanjaswal/Embedwell
  * Description:       Embed a PDF on your site with a block or a shortcode. A clean, responsive, full-width inline viewer that uses the browser's own PDF reader. No external services.
- * Version:           1.4.0
+ * Version:           1.4.1
  * Requires at least: 6.0
  * Tested up to:      7.2
  * Requires PHP:      7.4
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EMBEDWELL_VERSION', '1.4.0' );
+define( 'EMBEDWELL_VERSION', '1.4.1' );
 define( 'EMBEDWELL_FILE', __FILE__ );
 define( 'EMBEDWELL_DIR', plugin_dir_path( __FILE__ ) );
 define( 'EMBEDWELL_URL', plugin_dir_url( __FILE__ ) );
