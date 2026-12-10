@@ -5,7 +5,7 @@ Tags: pdf, embed, pdf viewer, document, shortcode
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -122,6 +122,9 @@ No. Everything is configured per embed, on the block or the shortcode.
 
 == Changelog ==
 
+= 1.4.2 =
+* Moved the "Tested up to" value out of the main plugin file. It now lives only in readme.txt, as WordPress.org requires. No feature changes.
+
 = 1.4.1 =
 * Security: the block editor preview now only loads http and https PDF links.
 * Fix: the default viewer title is only taken from media library files, not from other posts.
@@ -162,6 +165,9 @@ No. Everything is configured per embed, on the block or the shortcode.
 * Initial release: block and shortcode with height and toolbar controls.
 
 == Upgrade Notice ==
+
+= 1.4.2 =
+Housekeeping release with no feature changes.
 
 = 1.4.1 =
 Security fix release. Please update.

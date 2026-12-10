@@ -6,7 +6,7 @@
 
 A lightweight PDF embed plugin with a Gutenberg block **and** a shortcode. It uses the browser's own PDF viewer, so there's no bulky library to load and nothing ever leaves your server.
 
-[![Version](https://img.shields.io/badge/version-1.4.1-2563eb.svg?style=for-the-badge)](https://github.com/gunjanjaswal/Embedwell/releases)
+[![Version](https://img.shields.io/badge/version-1.4.2-2563eb.svg?style=for-the-badge)](https://github.com/gunjanjaswal/Embedwell/releases)
 [![WordPress](https://img.shields.io/badge/WordPress-6.0%E2%80%937.2-21759b.svg?style=for-the-badge&logo=wordpress&logoColor=white)](https://wordpress.org/)
 [![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
 [![License](https://img.shields.io/badge/license-GPL--2.0%2B-3fb950.svg?style=for-the-badge)](LICENSE)
@@ -150,6 +150,9 @@ embedwell/
 ```
 
 ## 📝 Changelog
+
+### 1.4.2
+- Moved the "Tested up to" value out of the main plugin file. It now lives only in readme.txt, as WordPress.org requires. No feature changes.
 
 ### 1.4.1
 - Security: the block editor preview now only loads http and https PDF links.
